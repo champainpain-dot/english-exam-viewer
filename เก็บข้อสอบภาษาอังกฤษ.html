@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ผู้ดูเอกสารอ้างอิงข้อสอบภาษาอังกฤษ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="งาน.css">
+    <style>
+        /* Enhanced styles for PDF viewer */
+        body {
+            /* ปรับปรุงพื้นหลัง: ลด Opacity ของ Radial Gradient และปรับสี Linear Gradient ให้มืดลง/นุ่มนวลขึ้น */
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.1) 0%, transparent 50%),
+                /* ปรับ Linear Gradient: ใช้โทนสีที่มืดลงหรือสีพาสเทลที่ลดความสว่างลง */
+                linear-gradient(135deg, #4b529a 0%, #5d3f82 25%, #cc77b3 50%, #c44d5c 75%, #3c8fcc 100%);
+            
+            animation: gradientShift 15s ease infinite; 
+            background-size: 400% 400%, 400% 400%, 400% 400%, 400% 400%;
+            color: #ecf0f1;
+            font-family: 'Kanit', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* การจัดตำแหน่งส่วนหัวให้อยู่ตรงกลาง (ตามที่ร้องขอ) */
+        .main-header {
+            text-align: center; 
+            padding: 2rem 1rem;
+            background: rgba(0, 0, 0, 0.5); 
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            animation: fadeInDown 1s ease-out;
+        }
+        .main-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+        .main-header p {
+            font-size: 1.2rem;
+            color: #bdc3c7;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .pdf-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .pdf-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .pdf-item:nth-child(1) { animation-delay: 0.1s; }
+        .pdf-item:nth-child(2) { animation-delay: 0.2s; }
+        .pdf-item:nth-child(3) { animation-delay: 0.3s; }
+        .pdf-item:nth-child(4) { animation-delay: 0.4s; }
+        .pdf-item:nth-child(5) { animation-delay: 0.5s; }
+        .pdf-item:nth-child(6) { animation-delay: 0.6s; }
+        .pdf-item:nth-child(7) { animation-delay: 0.7s; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .pdf-item:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+        .pdf-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+        .pdf-item:hover::before {
+            left: 100%;
+        }
+        .pdf-icon {
+            font-size: 3rem;
+            color: #e74c3c;
+            margin-bottom: 1rem;
+        }
+        .pdf-item h3 {
+            color: #ecf0f1;
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+            text-align: center;
+        }
+        .pdf-item p {
+            color: #bdc3c7;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            text-align: center;
+        }
+        .pdf-btn {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-family: 'Kanit', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .pdf-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        .pdf-btn:hover::before {
+            left: 100%;
+        }
+        .pdf-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+        .pdf-btn:focus {
+            outline: 2px solid #3498db;
+        }
+        .search-container {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        #search-input {
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            border: 2px solid #3498db;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ecf0f1;
+            font-size: 1rem;
+            width: 300px;
+            max-width: 90%;
+            transition: border-color 0.3s ease;
+        }
+        #search-input:focus {
+            outline: none;
+            border-color: #2980b9;
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
+        }
+        #search-input::placeholder {
+            color: #bdc3c7;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background: rgba(44, 62, 80, 0.95);
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            position: relative;
+            color: #ecf0f1;
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+        }
+        .close:hover {
+            color: #ecf0f1;
+        }
+        #pdf-title {
+            margin-top: 0;
+            color: #ecf0f1;
+            text-align: center;
+        }
+        #loading {
+            text-align: center;
+            color: #ecf0f1;
+            font-size: 1.2rem;
+            margin: 20px 0;
+        }
+        .main-footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            background: rgba(0, 0, 0, 0.8);
+            color: #ecf0f1;
+            font-size: 0.9em;
+            backdrop-filter: blur(10px);
+        }
+        /* เปลี่ยนจาก #pdf-embed เป็น iframe */
+        #pdf-iframe {
+            border-radius: 10px;
+            /* เพิ่มสไตล์พื้นฐานสำหรับ iframe */
+            border: none;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .pdf-grid {
+                grid-template-columns: 1fr;
+            }
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+                padding: 15px;
+            }
+            #pdf-iframe { /* แก้ไขให้ตรงกับ iframe */
+                height: 400px;
+            }
+            .main-header h1 {
+                font-size: 2rem;
+            }
+            .main-header p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <h1><i class="fas fa-book-open"></i> ผู้ดูเอกสารอ้างอิงข้อสอบภาษาอังกฤษ</h1>
+        <p>สำรวจและอ้างอิงเอกสาร PDF สำหรับการทบทวนข้อสอบภาษาอังกฤษ</p>
+    </header>
+
+    <main class="container">
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="ค้นหาเอกสาร...">
+        </div>
+        <section class="pdf-grid" id="pdf-grid">
+            <div class="pdf-item" data-file="E56.pdf" data-title="E56.pdf - ชุดข้อสอบพื้นฐาน" data-desc="ชุดข้อสอบสำหรับการทบทวนคำศัพท์และไวยากรณ์ขั้นพื้นฐาน">
+                <i class="fas fa-file-pdf pdf-icon"></i>
+                <h3>E56.pdf</h3>
+                <p>ชุดข้อสอบสำหรับการทบทวนคำศัพท์และไวยากรณ์ขั้นพื้นฐาน</p>
+                <button class="pdf-btn" onclick="openModal('E56.pdf', 'E56.pdf - ชุดข้อสอบพื้นฐาน')" aria-label="ดูเอกสาร E56.pdf">ดูเอกสาร</button>
+            </div>
+            <div class="pdf-item" data-file="E57.pdf" data-title="E57.pdf - แบบทดสอบการอ่าน" data-desc="แบบทดสอบการอ่านและการเขียนประโยคภาษาอังกฤษ">
+                <i class="fas fa-file-pdf pdf-icon"></i>
+                <h3>E57.pdf</h3>
+                <p>แบบทดสอบการอ่านและการเขียนประโยคภาษาอังกฤษ</p>
+                <button class="pdf-btn" onclick="openModal('E57.pdf', 'E57.pdf - แบบทดสอบการอ่าน')" aria-label="ดูเอกสาร E57.pdf">ดูเอกสาร</button>
+            </div>
+            <div class="pdf-item" data-file="E58.pdf" data-title="E58.pdf - คำถามโครงสร้างประโยค" data-desc="ชุดคำถามเกี่ยวกับโครงสร้างประโยคและการใช้คำ">
+                <i class="fas fa-file-pdf pdf-icon"></i>
+                <h3>E58.pdf</h3>
+                <p>ชุดคำถามเกี่ยวกับโครงสร้างประโยคและการใช้คำ</p>
+                <button class="pdf-btn" onclick="openModal('E58.pdf', 'E58.pdf - คำถามโครงสร้างประโยค')" aria-label="ดูเอกสาร E58.pdf">ดูเอกสาร</button>
+            </div>
+            <div class="pdf-item" data-file="E59.pdf" data-title="E59.pdf - แบบฝึกหัดฟังและพูด" data-desc="แบบฝึกหัดการฟังและการพูดภาษาอังกฤษ">
+                <i class="fas fa-file-pdf pdf-icon"></i>
+                <h3>E59.pdf</h3>
+                <p>แบบฝึกหัดการฟังและการพูดภาษาอังกฤษ</p>
+                <button class="pdf-btn" onclick="openModal('E59.pdf', 'E59.pdf - แบบฝึกหัดฟังและพูด')" aria-label="ดูเอกสาร E59.pdf">ดูเอกสาร</button>
+            </div>
+            <div class="pdf-item" data-file="E60.pdf" data-title="E60.pdf - ข้อสอบไวยากรณ์ขั้นสูง" data-desc="ข้อสอบทดสอบความรู้ด้านไวยากรณ์ขั้นสูง">
+                <i class="fas fa-file-pdf pdf-icon"></i>
+                <h3>E60.pdf</h3>
+                <p>ข้อสอบทดสอบความรู้ด้านไวยากรณ์ขั้นสูง</p>
+                <button class="pdf-btn" onclick="openModal('E60.pdf', 'E60.pdf - ข้อสอบไวยากรณ์ขั้นสูง')" aria-label="ดูเอกสาร E60.pdf">ดูเอกสาร</button>
+            </div>
+            <div class="pdf-item" data-file="E61.pdf" data-title="E61.pdf - แบบฝึกหัดการแปล" data-desc="ชุดแบบฝึกหัดการแปลและการตีความภาษาอังกฤษ">
+                <i class="fas fa-file-pdf pdf-icon"></i>
+                <h3>E61.pdf</h3>
+                <p>ชุดแบบฝึกหัดการแปลและการตีความภาษาอังกฤษ</p>
+                <button class="pdf-btn" onclick="openModal('E61.pdf', 'E61.pdf - แบบฝึกหัดการแปล')" aria-label="ดูเอกสาร E61.pdf">ดูเอกสาร</button>
+            </div>
+            <div class="pdf-item" data-file="E62.pdf" data-title="E62.pdf - ข้อสอบครอบคลุมทุกทักษะ" data-desc="ข้อสอบครอบคลุมทุกทักษะภาษาอังกฤษสำหรับการสอบ">
+                <i class="fas fa-file-pdf pdf-icon"></i>
+                <h3>E62.pdf</h3>
+                <p>ข้อสอบครอบคลุมทุกทักษะภาษาอังกฤษสำหรับการสอบ</p>
+                <button class="pdf-btn" onclick="openModal('E62.pdf', 'E62.pdf - ข้อสอบครอบคลุมทุกทักษะ')" aria-label="ดูเอกสาร E62.pdf">ดูเอกสาร</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 Reference Document Viewer. สร้างโดยใช้ไฟล์ทั้งหมดในการอ้างอิง.</p>
+    </footer>
+
+    <div id="pdf-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3 id="pdf-title"></h3>
+            <div id="loading">กำลังโหลดเอกสาร...</div>
+            
+            <iframe id="pdf-iframe" src="" width="100%" height="600px" onload="hideLoading()"></iframe>
+            
+        </div>
+    </div>
+
+    <script>
+        function openModal(src, title) {
+            // *** ถูกแก้ไข: เปลี่ยนมาใช้ 'pdf-iframe' แทน 'pdf-embed' ***
+            const iframe = document.getElementById('pdf-iframe');
+            const modal = document.getElementById('pdf-modal');
+            document.getElementById('pdf-title').textContent = title;
+            document.getElementById('loading').style.display = 'block';
+            modal.style.display = 'block';
+            iframe.src = src; // กำหนด source ให้กับ iframe
+        }
+
+        function closeModal() {
+            document.getElementById('pdf-modal').style.display = 'none';
+            // *** ถูกแก้ไข: ล้างค่า src ของ iframe ***
+            document.getElementById('pdf-iframe').src = '';
+            document.getElementById('loading').style.display = 'block';
+        }
+
+        function hideLoading() {
+            document.getElementById('loading').style.display = 'none';
+        }
+
+        // Search functionality
+        document.getElementById('search-input').addEventListener('input', function() {
+            const query = this.value.toLowerCase();
+            const items = document.querySelectorAll('.pdf-item');
+            items.forEach(item => {
+                const title = item.getAttribute('data-title').toLowerCase();
+                const desc = item.getAttribute('data-desc').toLowerCase();
+                if (title.includes(query) || desc.includes(query)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelector('.close').addEventListener('click', closeModal);
+            
+            window.addEventListener('click', function(e) {
+                const modal = document.getElementById('pdf-modal');
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+            
+            // Keyboard accessibility
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeModal();
+                }
+            });
+            
+            // Make buttons focusable
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.setAttribute('tabindex', '0');
+            });
+        });
+    </script>
+</body>
+</html>
